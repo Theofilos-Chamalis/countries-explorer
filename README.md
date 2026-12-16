@@ -1,47 +1,43 @@
 # Countries Explorer
 
-A Next.js based frontend application that uses the REST Countries V2 API to pull and display country related information.
+Flags, capitals, population, currencies and neighbours of 250 countries and territories. Search by name, local name, capital or code, filter by region, and sort by population or area.
 
-## Screenshots
+**[countries-explorer.vercel.app](https://countries-explorer.vercel.app)**
 
-<img src="https://i.imgur.com/9zuZFSp.png" alt="Desktop Screenshot 1" width="900"/>
-<img src="https://i.imgur.com/iIukfy7.png" alt="Desktop Screenshot 2" width="900"/>
-<img src="https://i.imgur.com/ysiQbzY.png" alt="Mobile Screenshot 1" width="300"/>
-<img src="https://i.imgur.com/aZeEC8q.png" alt="Mobile Screenshot 2" width="300"/>
+![The list of countries with their flags](docs/home.webp)
 
-## Tech Stack
+![The page of Greece, with facts, a world map and its neighbours](docs/country.webp)
 
-Next.js, React, Typescript, Tailwindcss, React-Query, React-Icons, ApiSauce, Cypress
+## How it works
 
-## Install & Run Locally
+Every page is built ahead of time with [Next.js](https://nextjs.org), so there is no API to wait for or to go offline. The data comes from packages:
 
-Clone the project
+| Data                                        | Source                                                          | Licence       |
+| ------------------------------------------- | --------------------------------------------------------------- | ------------- |
+| Names, capitals, currencies, borders, areas | [mledoze/countries](https://github.com/mledoze/countries)       | ODbL 1.0      |
+| Population                                  | [Unicode CLDR](https://cldr.unicode.org)                        | Unicode v3    |
+| Flags                                       | [flag-icons](https://github.com/lipis/flag-icons)               | MIT           |
+| Map                                         | [Natural Earth](https://www.naturalearthdata.com) (world-atlas) | Public domain |
 
-```bash
-  git clone https://github.com/Theofilos-Chamalis/countries-explorer.git
-```
+To refresh it, update the packages and deploy. The search, region and order are kept in the address, so a filtered list can be shared or bookmarked.
 
-Go to the project directory
+## Run it locally
 
-```bash
-  cd countries-explorer/
-```
-
-Install dependencies
+Needs Node.js 22.13 or newer.
 
 ```bash
-  yarn
+npm install
+npm run dev
 ```
 
-Start the server (opens the browser automatically)
+Then open <http://localhost:3000>.
+
+## Checks
 
 ```bash
-  yarn dev
+npm run lint
+npm run typecheck
+npm test                         # search, filters and country data
+npx playwright install chromium  # once
+npm run test:e2e                 # the built site in a browser, with accessibility checks
 ```
-
-## Deployment & Contribution
-
-Deployment is done using Vercel and the app is hosted here: [https://countries-explorer.vercel.app](https://countries-explorer.vercel.app).
-
-Any merges to the main branch are automatically deployed. Feel free to open an issue if you have any questions or suggestions and open a PR if you want to make a change!
-
