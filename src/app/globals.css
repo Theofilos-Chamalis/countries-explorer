@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-line: var(--line);
+  --color-pin: var(--pin);
+}
+
+:root {
+  --page: #f5f7f9;
+  --raised: #ffffff;
+  --ink: #131a24;
+  --quiet: #566173;
+  --line: #dce1e8;
+  --pin: #d63a1e;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #0f141b;
+  --raised: #19202a;
+  --ink: #eef1f5;
+  --quiet: #9aa6b7;
+  --line: #2b3441;
+  --pin: #ff6f52;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 8rem;
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-pin;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
