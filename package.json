@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Flags, capitals, currencies and neighbours of 250 countries and territories",
   "author": "Theofilos Chamalis",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": {
