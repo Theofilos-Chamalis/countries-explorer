@@ -41,3 +41,7 @@ npm test                         # search, filters and country data
 npx playwright install chromium  # once
 npm run test:e2e                 # the built site in a browser, with accessibility checks
 ```
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The data, flags and map keep the licences in the table above.
